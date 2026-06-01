@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tabla de Registros</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Registro de estudiantes</h1>
+        <div class="formulario">
+            <label>Nombre
+                <input type="text" id="nombre" placeholder="Ingrese el nombre">
+            </label>
+            <label>Cuenta
+                <input type="text" id="cuentas" placeholder="Ingrese la cuenta">
+            </label>
+            <label>Carrera:
+                <input type="text" id="carrera" placeholder="Ingrese la carrera">
+            </label>
+            <button id="btnAgregar" type="button">Registrar</button>
+            <div id="errorMessage" class="error-message" aria-live="polite"></div>
+            <div id="deleteConfirm" class="confirm-message" aria-live="polite">
+                <span id="deleteText">¿Desea eliminar este registro?</span>
+                <div class="confirm-actions">
+                    <button id="confirmYes" type="button" class="btn-confirm-yes">Sí</button>
+                    <button id="confirmNo" type="button" class="btn-confirm-no">No</button>
+                </div>
+            </div>
+        </div>
+        <h2>Listado de Estudiantes</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Nombre</th>
+                    <th>Cuentas</th>
+                    <th>Carrera</th>
+                            <th class="acciones-col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaEstudiantes">
+            </tbody>
+        </table>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

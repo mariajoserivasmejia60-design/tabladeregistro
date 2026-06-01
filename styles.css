@@ -1,0 +1,172 @@
+:root{
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --muted:#6b7280;
+    --accent:#2b6ef6;
+    --success:#34a853;
+    --danger:#e53935;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: var(--bg);
+    color: #1f2937;
+}
+
+.contenedor {
+    max-width: 760px;
+    width: 92%;
+    margin: 28px auto;
+    padding: 20px;
+    background-color: var(--card);
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(33,47,60,0.08);
+}
+
+h1, h2 {
+    text-align: center;
+    margin: 0 0 12px 0;
+    color: #0f1724;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+label input {
+    margin-top: 6px;
+    padding: 8px 10px;
+    font-size: 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.formulario button {
+    align-self: center;
+    width: 140px;
+    padding: 10px 12px;
+    font-size: 15px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform .08s ease, box-shadow .08s ease;
+}
+
+.error-message {
+    display: none;
+    color: #b91c1c;
+    font-size: 13px;
+    padding: 8px 10px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    border-radius: 6px;
+    margin-top: -2px;
+}
+
+.error-message.visible {
+    display: block;
+}
+
+.confirm-message {
+    display: none;
+    color: #e71010;
+    font-size: 13px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    background: #f8fafc;
+    border-radius: 6px;
+    margin-top: 6px;
+}
+
+.confirm-message.visible {
+    display: block;
+}
+
+.confirm-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+}
+
+.btn-confirm-yes,
+.btn-confirm-no {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-confirm-yes {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-confirm-no {
+    background: #cbd5e1;
+    color: #0f1724;
+}
+
+.formulario button:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(43,110,246,0.12);} 
+
+.acciones-cell button {
+    margin: 0 6px;
+    padding: 6px 8px;
+    font-size: 13px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-editar { background: var(--success); color: #fff; }
+.btn-eliminar { background: var(--danger); color: #fff; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+}
+
+thead th {
+    background: linear-gradient(180deg,var(--accent),#2058d6);
+    color: white;
+    font-weight: 600;
+}
+
+tbody tr { background: #fff; }
+tbody tr:nth-child(even) { background: #fbfcff; }
+
+td { border-bottom: 1px solid #eef2f7; }
+
+tr td:first-child, tr th:first-child { width: 48px; }
+
+/* Column and cell for action buttons: keep it narrow and centered */
+.acciones-col { width: 110px; max-width: 110px; }
+.acciones-cell { width: 110px; max-width:110px; text-align: center; white-space: nowrap; }
+
+/* Responsive: stack labels on small screens */
+@media (max-width: 560px){
+    .formulario { grid-template-columns: 1fr; }
+    .acciones-col, .acciones-cell { width: 140px; max-width:140px; }
+}
+
